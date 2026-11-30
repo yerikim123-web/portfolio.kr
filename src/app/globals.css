@@ -76,6 +76,10 @@ h1,h2{text-wrap:balance}
 .lead{font-size:clamp(16px,1.6vw,18px);line-height:1.8;margin-top:var(--s3);max-width:38em}
 .lead .ln{display:block}
 .lead+.lead{margin-top:var(--s4)}
+/* 안쪽 페이지 소개문: 강제 줄바꿈 없이 가로폭을 채우고 화면 너비에 맞춰 줄바꿈 */
+.jintro.inner .lead,.jintro.inner .lead.sm{max-width:none}
+.jintro.inner .lead .ln{display:inline}
+html[lang="ko"] .jintro.inner .lead{word-break:keep-all}
 .lead.sm{font-size:16px;line-height:1.85;max-width:38em;margin-bottom:var(--s5)}
 .jintro.inner .jtitle{font-size:clamp(26px,2.6vw,34px)}
 @media (max-width:767px){.lead .ln{display:inline}.jintro.inner .jtitle{font-size:26px}.lead.sm{font-size:15px}}
