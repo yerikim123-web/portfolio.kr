@@ -40,9 +40,9 @@
   "publicHistory": {
     "title": "Public History",
     "short": "Arbeiten darüber, wie Geschichte vermittelt und erinnert wird",
-    "desc": "Public History beschäftigt sich damit, wie Geschichte außerhalb der Wissenschaft vermittelt, interpretiert und erfahren wird. Das Fach umfasst unter anderem Museen und Ausstellungen, Journalismus, digitale Medien und darstellende Kunst. Dieser Bereich versammelt Arbeiten, die sich insbesondere mit dokumentarischem Theater und historischen Theaterstücken sowie mit der Darstellung von Vergangenheit und der Prägung kollektiver Erinnerung durch Aufführungen befassen.",
-    "projects": "Projekte",
-    "empty": "Projekte folgen in Kürze.",
+    "desc": "Public History beschäftigt sich damit, wie Geschichte außerhalb der Wissenschaft vermittelt, interpretiert und erfahren wird.\nDas Fach umfasst unter anderem Museen und Ausstellungen, Journalismus, digitale Medien und darstellende Kunst.\n\nDieser Bereich versammelt Arbeiten, die sich insbesondere mit dokumentarischem Theater und historischen Theaterstücken sowie mit der Darstellung von Vergangenheit und der Prägung kollektiver Erinnerung durch Aufführungen befassen.",
+    "projects": "Arbeiten",
+    "empty": "Arbeiten folgen in Kürze.",
     "cta": "Arbeiten ansehen"
   },
   "archive": {
@@ -77,7 +77,8 @@
     "review": "Rezension",
     "interview": "Interview",
     "thesis": "Wissenschaftliche Arbeit",
-    "video": "Videointerview"
+    "video": "Videointerview",
+    "project": "Projekt"
   },
   "abs": {
     "show": "Zusammenfassung anzeigen",
@@ -88,6 +89,8 @@
     "who": "Interview mit",
     "open": "Auf Instagram ansehen",
     "show": "Video ansehen",
-    "hide": "Video einklappen"
+    "hide": "Video einklappen",
+    "more": "Projektdetails",
+    "less": "Details einklappen"
   }
 }

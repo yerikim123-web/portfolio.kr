@@ -4,6 +4,8 @@ import raw from '@/data/writings.json';
 /* 실제 글은 운영자가 제공한 것만 넣는다. 분류는 시선과 공공역사 두 가지뿐이다(글 유형 없음). */
 export type Category = 'perspectives' | 'public-history';
 
+export type Project = { role: string; period: string; summary: string; bullets: string[]; sections: { h: string; p?: string[]; ul?: string[] }[] };
+
 export type Writing = {
   id: string;
   title: string;
@@ -19,14 +21,16 @@ export type Writing = {
   performance?: string;
   venue?: string;
   source?: string;
-  type?: 'review' | 'interview' | 'thesis' | 'video';
+  type?: 'review' | 'interview' | 'thesis' | 'video' | 'project';
+  sortKey?: string;   // 목록 정렬용(표시 안 함)
+  project?: Project;  // 프로젝트 항목: 목록에 요약이 보이고 펼치면 상세
   video?: { url: string; embed: string; thumb?: string };  // 영상 항목: 펼치면 영상이 나온다
   interviewee?: string;
   abstract?: { text: string; keywords?: string };  // 있으면 링크 대신 펼쳐보기 목록 항목
   country?: string;   // ISO 국가 코드 (DE, KR, NL, CH)
 };
 
-type Raw = { id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis' | 'video'; date?: string; video?: { url: string; embed: string; thumb?: string }; interviewee?: Partial<Record<Locale, string>>; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>> };
+type Raw = { id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis' | 'video' | 'project'; sortKey?: string; project?: Partial<Record<Locale, Project>>; date?: string; video?: { url: string; embed: string; thumb?: string }; interviewee?: Partial<Record<Locale, string>>; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>> };
 const PARAM: Record<Locale, string> = { ko: 'kr', en: 'en', de: 'de' };
 const BASE = 'https://internationaltheatredatabase.com/article/';
 
@@ -46,12 +50,14 @@ export function getWritings(lang: Locale): Writing[] {
       id: r.id,
       title: r.titles[lang] ?? (lang === 'de' ? r.titles.en : undefined) ?? r.titles.ko ?? '',
       category: r.category,
-      url: r.abstract ? undefined : `${BASE}${r.id}?lang=${PARAM[r.linkLang?.[lang] ?? lang]}`,
+      url: r.abstract || r.project ? undefined : `${BASE}${r.id}?lang=${PARAM[r.linkLang?.[lang] ?? lang]}`,
       abstract: r.abstract?.[lang],
-      body: r.abstract?.[lang]?.text,
+      body: r.abstract?.[lang]?.text ?? r.project?.[lang]?.summary,
       language: lang,
       type: r.type,
       date: r.date,
+      sortKey: r.sortKey,
+      project: r.project?.[lang],
       dateLabel: r.date ? formatDate(r.date, lang) : undefined,
       video: r.video,
       interviewee: r.interviewee?.[lang],
@@ -70,5 +76,5 @@ export function getFeatured(lang: Locale): Writing[] {
 /* 최신순. 날짜는 쓰지 않으므로 ITDb 글 번호가 큰 순서(= 목록 순서)를 유지한다. */
 export function byDateDesc(list: Writing[]): Writing[] {
   /* 날짜가 있는 항목(영상 등)은 ITDb 글보다 위에, 날짜 최신순으로 둔다. */
-  return [...list].sort((a, b) => (a.date || b.date) ? (b.date ?? '').localeCompare(a.date ?? '') : Number(b.id) - Number(a.id));
+  return [...list].sort((a, b) => (a.date || b.date || a.sortKey || b.sortKey) ? (b.sortKey ?? b.date ?? '').localeCompare(a.sortKey ?? a.date ?? '') : Number(b.id) - Number(a.id));
 }

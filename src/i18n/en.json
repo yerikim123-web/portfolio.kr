@@ -40,9 +40,9 @@
   "publicHistory": {
     "title": "Public History",
     "short": "Work exploring how history is communicated and remembered",
-    "desc": "Public History explores how the past is communicated, interpreted, and experienced beyond academia. Its practices span museums and exhibitions, journalism, digital media, performance, and other public settings. This section brings together work focusing particularly on documentary theatre and historical drama, and on how performance represents the past and shapes collective memory.",
-    "projects": "Projects",
-    "empty": "Projects are coming soon.",
+    "desc": "Public History explores how the past is communicated, interpreted, and experienced beyond academia.\nIts practices span museums and exhibitions, journalism, digital media, performance, and other public settings.\n\nThis section brings together work focusing particularly on documentary theatre and historical drama, and on how performance represents the past and shapes collective memory.",
+    "projects": "Work",
+    "empty": "Work is coming soon.",
     "cta": "Browse work"
   },
   "archive": {
@@ -77,7 +77,8 @@
     "review": "Review",
     "interview": "Interview",
     "thesis": "Academic Paper",
-    "video": "Video Interview"
+    "video": "Video Interview",
+    "project": "Project"
   },
   "abs": {
     "show": "Show abstract",
@@ -88,6 +89,8 @@
     "who": "Interviewee",
     "open": "Watch on Instagram",
     "show": "Watch video",
-    "hide": "Hide video"
+    "hide": "Hide video",
+    "more": "Project details",
+    "less": "Hide details"
   }
 }

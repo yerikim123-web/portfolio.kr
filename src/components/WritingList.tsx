@@ -61,6 +61,34 @@ export default function WritingList({ items }: { items: Writing[] }) {
             <span className="wl-r" aria-hidden="true">{d.archive.read} ↗</span>
           </>
         );
+        if (w.project) {
+          const pr = w.project;
+          return (
+            <li key={w.id} className="proj">
+              <div className="wl-sum proj-h">
+                <span className="wl-cat">{tag}</span>
+                <FitTitle text={w.title} />
+                <span className="wl-m">{pr.role} | {pr.period}</span>
+              </div>
+              <div className="proj-b">
+                <p className="proj-s">{pr.summary}</p>
+                <ul className="proj-u">{pr.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>
+                <details className="proj-d">
+                  <summary><span className="o-c">{d.video.more}</span><span className="o-o">{d.video.less}</span></summary>
+                  <div className="abs-b proj-x">
+                    {pr.sections.map((sc, i) => (
+                      <section key={i}>
+                        <h3>{sc.h}</h3>
+                        {sc.p?.map((para, j) => <p key={j}>{para}</p>)}
+                        {sc.ul && <ul>{sc.ul.map((b, j) => <li key={j}>{b}</li>)}</ul>}
+                      </section>
+                    ))}
+                  </div>
+                </details>
+              </div>
+            </li>
+          );
+        }
         if (w.abstract) {
           return (
             <li key={w.id}>

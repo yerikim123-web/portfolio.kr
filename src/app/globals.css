@@ -78,7 +78,6 @@ h1,h2{text-wrap:balance}
 .lead+.lead{margin-top:var(--s4)}
 /* 안쪽 페이지 소개문: 강제 줄바꿈 없이 가로폭을 채우고 화면 너비에 맞춰 줄바꿈 */
 .jintro.inner .lead,.jintro.inner .lead.sm{max-width:none}
-.jintro.inner .lead .ln{display:inline}
 html[lang="ko"] .jintro.inner .lead{word-break:keep-all}
 .lead.sm{font-size:16px;line-height:1.85;max-width:38em;margin-bottom:var(--s5)}
 .jintro.inner .jtitle{font-size:clamp(26px,2.6vw,34px)}
@@ -106,9 +105,9 @@ html[lang="ko"] .jintro.inner .lead{word-break:keep-all}
 /* writing list: text only, spacing instead of rules */
 .wl{list-style:none;display:flex;flex-direction:column;gap:var(--s4)}
 .wl a,.wl .wl-sum{display:grid;grid-template-columns:var(--tagw,9em) minmax(0,1fr) auto;gap:2px var(--s3);align-items:baseline;min-height:44px}
-html[lang="ko"] .wl a,html[lang="ko"] .wl .abs{--tagw:8.5em}
-html[lang="en"] .wl a,html[lang="en"] .wl .abs{--tagw:9.5em}
-html[lang="de"] .wl a,html[lang="de"] .wl .abs{--tagw:12.5em}
+html[lang="ko"] .wl a,html[lang="ko"] .wl .abs,html[lang="ko"] .wl .proj{--tagw:8.5em}
+html[lang="en"] .wl a,html[lang="en"] .wl .abs,html[lang="en"] .wl .proj{--tagw:9.5em}
+html[lang="de"] .wl a,html[lang="de"] .wl .abs,html[lang="de"] .wl .proj{--tagw:12.5em}
 .wl a:hover .wl-t,.wl .wl-sum:hover .wl-t{background:var(--yellow)}
 .wl-cat{font-size:12px;line-height:1.6;color:var(--soft);letter-spacing:.02em;white-space:nowrap}
 .wl-cat .t1,.wl-cat .t2{display:block}.wl-cat .sep{display:none}
@@ -185,3 +184,25 @@ html[lang="ko"] .abs-b{word-break:keep-all}
 @media (max-width:767px){.vid iframe{height:580px}}
 .abs-k b{color:var(--ink);margin-right:6px}
 @media (min-width:768px){.abs-b{margin-left:calc(var(--tagw,9em) + var(--s3))}}
+
+/* 프로젝트 항목: 요약과 담당 업무는 바로 보이고, 상세는 펼쳐서 본다 */
+.wl .proj-h{cursor:default}
+.proj-b{margin-top:var(--s2);max-width:56em;line-height:1.8}
+.proj-b p,.proj-b ul,.proj-d summary{font-size:15px}
+html[lang="ko"] .proj-b{word-break:keep-all}
+.proj-s{color:var(--ink)}
+.proj-u{list-style:none;margin:var(--s2) 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.proj-u li{position:relative;padding-left:16px;color:var(--soft)}
+.proj-u li::before{content:"";position:absolute;left:2px;top:.8em;width:5px;height:5px;background:var(--yellow)}
+.proj-d{margin-top:var(--s3)}
+.proj-d summary{display:inline-block;cursor:pointer;list-style:none;font-size:13px!important;font-weight:700;padding:2px 0;background-image:linear-gradient(#F2E3A8,#F2E3A8);background-size:100% 6px;background-repeat:no-repeat;background-position:0 100%}
+.proj-d summary::-webkit-details-marker{display:none}
+.proj-d summary:hover{background-size:100% 100%}
+.proj-d .o-o{display:none}.proj-d[open] .o-o{display:inline}.proj-d[open] .o-c{display:none}
+.proj-x{margin:var(--s3) 0 0!important;max-width:none}
+.proj-x section+section{margin-top:var(--s4)}
+.proj-x h3{font-size:14px;font-weight:700;margin-bottom:var(--s2)}
+.proj-x ul{margin:0;padding-left:1.2em}
+.proj-x li+li{margin-top:4px}
+@media (min-width:768px){.proj-b{margin-left:calc(var(--tagw,9em) + var(--s3))}}
+.jintro.inner .lead .ln{display:block}

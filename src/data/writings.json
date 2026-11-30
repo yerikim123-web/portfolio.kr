@@ -1,5 +1,160 @@
 [
  {
+  "id": "p-halsweh",
+  "category": "public-history",
+  "langs": [
+   "ko",
+   "en",
+   "de"
+  ],
+  "titles": {
+   "ko": "Halsweh und Heiterkeit",
+   "en": "Sore Throats and Cheerfulness (Halsweh und Heiterkeit)",
+   "de": "Halsweh und Heiterkeit"
+  },
+  "performance": null,
+  "venue": null,
+  "type": "project",
+  "sortKey": "2026-12-31",
+  "project": {
+   "ko": {
+    "role": "프로덕션 어시스턴트 (제작·드라마투르기 지원)",
+    "period": "2026.11 – 2026.12",
+    "summary": "한국과 독일 창작진이 협업하여 언어적·문화적 차이에서 발생하는 오해와 소통의 불확실성을 탐구하는 공연 프로젝트",
+    "bullets": [
+     "공연 제작 지원 및 드라마투르기 협업",
+     "리허설 프로토콜 작성 및 연습 과정 기록",
+     "작품 구성과 장면의 표현 방식에 대한 드라마투르기적 의견 제안",
+     "독일어 대본·텍스트 및 노래 가사의 한국어 번역",
+     "한·독 창작진 간 커뮤니케이션 및 제작 진행 지원"
+    ],
+    "sections": [
+     {
+      "h": "프로젝트 소개",
+      "p": [
+       "한국과 독일의 창작진이 함께하는 공연 프로젝트로, 언어와 문화적 배경의 차이에서 발생하는 오해와 소통의 불확실성을 탐구한다. 서로 다른 언어와 문화적 관습이 만나는 과정에서 의미가 어떻게 전달되고 변형되는지를 연극적 표현으로 풀어내는 작품이다."
+      ]
+     },
+     {
+      "h": "프로젝트 배경 및 문제 정의",
+      "p": [
+       "한국어와 독일어가 함께 사용되는 창작 환경에서는 언어적 차이뿐 아니라 문화적 맥락과 표현 방식의 차이까지 고려해야 한다. 특히 언어와 소통의 오해를 주제로 삼는 작품인 만큼, 단순한 직역을 넘어 원문의 의미와 뉘앙스를 전달하면서도 무대 위 표현의 가능성을 살리는 작업이 중요하다.",
+       "또한 여러 창작자가 함께하는 제작 과정에서 연습 내용을 체계적으로 기록하고, 논의된 사항을 공유하며 작품의 발전 방향을 지속적으로 조율할 필요가 있다."
+      ]
+     },
+     {
+      "h": "담당 업무 및 접근 방식",
+      "ul": [
+       "공연 제작 지원 및 한·독 언어·문화 간 드라마투르기 협업",
+       "리허설 과정에서 논의된 창작 방향, 장면 구성 및 변경 사항을 기록하는 연습 프로토콜 작성",
+       "작품의 주제와 장면의 전달 방식에 대한 드라마투르기적 의견 제안",
+       "독일어 대본 및 텍스트의 한국어 번역과 언어적·문화적 맥락 검토",
+       "극 중 사용되는 노래 가사의 번역을 통한 음악적 표현 및 장면 구성 지원",
+       "창작진 간 정보 전달과 일정 및 제작 관련 커뮤니케이션 지원"
+      ]
+     },
+     {
+      "h": "프로젝트의 의의",
+      "p": [
+       "서로 다른 언어와 문화적 배경을 지닌 창작자들이 하나의 무대 언어를 만들어 가는 과정에 참여한다. 단순한 언어 번역을 넘어 작품의 맥락과 표현 의도를 이해하고, 이를 창작 과정에 연결하는 경험을 쌓고 있다.",
+       "특히 언어적 차이와 문화적 오해를 공연의 소재이자 표현 방식으로 활용하는 작품에 참여하며, 번역과 드라마투르기가 공연 창작에서 수행하는 역할을 탐구하고 있다."
+      ]
+     }
+    ]
+   },
+   "en": {
+    "role": "Production Assistant (Production & Dramaturgy Support)",
+    "period": "Nov – Dec 2026",
+    "summary": "A German-Korean collaborative theatre production exploring misunderstandings and communication challenges arising from linguistic and cultural differences.",
+    "bullets": [
+     "Production support and dramaturgical collaboration",
+     "Documentation of rehearsals and preparation of rehearsal reports",
+     "Providing dramaturgical input on the structure and artistic expression of scenes",
+     "Translation of German scripts, theatrical texts, and song lyrics into Korean",
+     "Facilitating communication between German and Korean creative teams and supporting production coordination"
+    ],
+    "sections": [
+     {
+      "h": "Project Overview",
+      "p": [
+       "A collaborative theatre production bringing together Korean and German artists to explore misunderstandings and uncertainties in communication arising from linguistic and cultural differences. The production examines how meaning is conveyed and transformed across different languages and cultural conventions, translating these experiences into theatrical expression."
+      ]
+     },
+     {
+      "h": "Project Background & Challenges",
+      "p": [
+       "In a creative environment where Korean and German coexist, collaboration requires an understanding not only of linguistic differences but also of cultural contexts and modes of expression. As the production itself explores language and miscommunication, translation must go beyond literal meaning to preserve the nuances of the original text while considering its theatrical potential.",
+       "Furthermore, the collaborative creative process requires systematic documentation of rehearsals, effective sharing of artistic decisions, and continuous coordination among the creative team."
+      ]
+     },
+     {
+      "h": "Responsibilities & Approach",
+      "ul": [
+       "Production support and dramaturgical collaboration across German and Korean languages and cultures",
+       "Preparing rehearsal reports documenting artistic discussions, scene development, and revisions",
+       "Providing dramaturgical input on the production's themes, scene structure, and modes of expression",
+       "Translating German scripts and theatrical texts into Korean, with attention to linguistic nuances and cultural contexts",
+       "Translating song lyrics used in the production to support musical expression and scene development",
+       "Facilitating communication among creative team members and supporting scheduling and production coordination"
+      ]
+     },
+     {
+      "h": "Project Significance",
+      "p": [
+       "Contributing to a collaborative creative process in which artists from different linguistic and cultural backgrounds develop a shared theatrical language. Beyond translation, the project provides an opportunity to engage with the artistic intentions and cultural contexts of the work and connect them to the creative process.",
+       "By participating in a production that uses linguistic differences and cultural misunderstandings as both its subject matter and artistic approach, the project offers practical insights into the roles of translation and dramaturgy in contemporary theatre-making."
+      ]
+     }
+    ]
+   },
+   "de": {
+    "role": "Produktionsassistenz (Produktion & Dramaturgie)",
+    "period": "11/2026 – 12/2026",
+    "summary": "Deutsch-koreanische Theaterproduktion, die sich mit Missverständnissen und Kommunikationsschwierigkeiten aufgrund sprachlicher und kultureller Unterschiede auseinandersetzt.",
+    "bullets": [
+     "Produktionsunterstützung und dramaturgische Mitarbeit",
+     "Dokumentation der Proben und Erstellung von Probenprotokollen",
+     "Dramaturgische Beratung zur Szenengestaltung und künstlerischen Umsetzung",
+     "Übersetzung deutscher Skripte, Theatertexte und Liedtexte ins Koreanische",
+     "Unterstützung der Kommunikation zwischen deutschen und koreanischen Kreativteams sowie der Produktionskoordination"
+    ],
+    "sections": [
+     {
+      "h": "Projektbeschreibung",
+      "p": [
+       "Eine deutsch-koreanische Theaterproduktion, in der sich Kunstschaffende aus beiden Ländern mit Missverständnissen und Unsicherheiten in der Kommunikation auseinandersetzen, die durch sprachliche und kulturelle Unterschiede entstehen. Die Inszenierung untersucht, wie Bedeutungen zwischen verschiedenen Sprachen und kulturellen Konventionen vermittelt und verändert werden, und setzt diese Erfahrungen in theatrale Ausdrucksformen um."
+      ]
+     },
+     {
+      "h": "Projekthintergrund und Herausforderungen",
+      "p": [
+       "In einem kreativen Arbeitsumfeld, in dem Koreanisch und Deutsch aufeinandertreffen, müssen neben sprachlichen Unterschieden auch kulturelle Kontexte und unterschiedliche Ausdrucksweisen berücksichtigt werden. Da sich die Inszenierung selbst mit Sprache und Missverständnissen beschäftigt, geht die Übersetzungsarbeit über eine rein wörtliche Übertragung hinaus. Entscheidend ist es, Bedeutungen und Nuancen des Ausgangstextes zu bewahren und zugleich dessen theatrales Potenzial zu berücksichtigen.",
+       "Darüber hinaus erfordert der gemeinsame künstlerische Arbeitsprozess eine systematische Dokumentation der Proben, den Austausch über künstlerische Entscheidungen und eine kontinuierliche Abstimmung innerhalb des Produktionsteams."
+      ]
+     },
+     {
+      "h": "Aufgaben und Vorgehensweise",
+      "ul": [
+       "Produktionsunterstützung und dramaturgische Mitarbeit im deutsch-koreanischen Kontext",
+       "Erstellung von Probenprotokollen zur Dokumentation künstlerischer Diskussionen, der Szenenentwicklung und von Änderungen",
+       "Dramaturgische Beratung hinsichtlich der Themen, Szenenstruktur und künstlerischen Ausdrucksformen",
+       "Übersetzung deutscher Skripte und Theatertexte ins Koreanische unter Berücksichtigung sprachlicher Nuancen und kultureller Kontexte",
+       "Übersetzung der in der Inszenierung verwendeten Liedtexte zur Unterstützung der musikalischen Gestaltung und Szenenentwicklung",
+       "Unterstützung der Kommunikation innerhalb des künstlerischen Teams sowie der Terminabstimmung und Produktionskoordination"
+      ]
+     },
+     {
+      "h": "Bedeutung des Projekts",
+      "p": [
+       "Mitwirkung an einem gemeinsamen künstlerischen Arbeitsprozess, in dem Kunstschaffende mit unterschiedlichen sprachlichen und kulturellen Hintergründen eine gemeinsame Bühnensprache entwickeln. Über die reine Übersetzung hinaus bietet das Projekt die Möglichkeit, sich mit den künstlerischen Intentionen und kulturellen Kontexten des Stücks auseinanderzusetzen und diese in den kreativen Prozess einzubringen.",
+       "Durch die Mitarbeit an einer Inszenierung, die sprachliche Unterschiede und kulturelle Missverständnisse sowohl thematisch als auch künstlerisch aufgreift, entstehen praktische Einblicke in die Bedeutung von Übersetzung und Dramaturgie für zeitgenössische Theaterproduktionen."
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
   "id": "v-dgsbfe9ta8r",
   "category": "public-history",
   "langs": [
