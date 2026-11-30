@@ -76,11 +76,18 @@
   "type": {
     "review": "공연 리뷰",
     "interview": "인터뷰",
-    "thesis": "논문"
+    "thesis": "논문",
+    "video": "영상 인터뷰"
   },
   "abs": {
     "show": "초록 보기",
     "hide": "초록 접기",
     "keywords": "주제어"
+  },
+  "video": {
+    "who": "인터뷰 대상",
+    "open": "Instagram에서 보기",
+    "show": "영상 보기",
+    "hide": "영상 접기"
   }
 }

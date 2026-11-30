@@ -76,11 +76,18 @@
   "type": {
     "review": "Rezension",
     "interview": "Interview",
-    "thesis": "Wissenschaftliche Arbeit"
+    "thesis": "Wissenschaftliche Arbeit",
+    "video": "Videointerview"
   },
   "abs": {
     "show": "Zusammenfassung anzeigen",
     "hide": "Zusammenfassung schließen",
     "keywords": "Schlüsselwörter"
+  },
+  "video": {
+    "who": "Interview mit",
+    "open": "Auf Instagram ansehen",
+    "show": "Video ansehen",
+    "hide": "Video einklappen"
   }
 }

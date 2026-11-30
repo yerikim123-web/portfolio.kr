@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/lang';
 import type { Writing } from '@/lib/content';
 
@@ -25,6 +25,18 @@ function FitTitle({ text }: { text: string }) {
   return <span ref={ref} className="wl-t">{text}</span>;
 }
 
+/* 썸네일을 먼저 보여주고, 누르면 인스타그램 영상을 불러온다(누르기 전에는 외부 요청 없음). */
+function VideoFacade({ video, title, label }: { video: NonNullable<Writing['video']>; title: string; label: string }) {
+  const [on, setOn] = useState(false);
+  if (on || !video.thumb) return <iframe src={video.embed} title={title} loading="lazy" allowFullScreen />;
+  return (
+    <button type="button" className="vid-th" onClick={() => setOn(true)} aria-label={label}>
+      <img src={video.thumb} alt="" />
+      <span className="vid-play" aria-hidden="true" />
+    </button>
+  );
+}
+
 export default function WritingList({ items }: { items: Writing[] }) {
   const { d } = useLang();
   return (
@@ -40,7 +52,7 @@ export default function WritingList({ items }: { items: Writing[] }) {
           </>
         );
         const cn = w.country ? (d.country as Record<string, string>)[w.country] : '';
-        const meta = [cn, w.source].filter(Boolean).join(' · ');
+        const meta = [cn, w.source, w.dateLabel ?? ''].filter(Boolean).join(' · ');
         const inner = (
           <>
             <span className="wl-cat">{tag}</span>
@@ -57,11 +69,18 @@ export default function WritingList({ items }: { items: Writing[] }) {
                   <span className="wl-cat">{tag}</span>
                   <FitTitle text={w.title} />
                   {meta && <span className="wl-m">{meta}</span>}
-                  <span className="wl-r" aria-hidden="true"><span className="o-c">{d.abs.show}</span><span className="o-o">{d.abs.hide}</span></span>
+                  <span className="wl-r" aria-hidden="true"><span className="o-c">{w.video ? d.video.show : d.abs.show}</span><span className="o-o">{w.video ? d.video.hide : d.abs.hide}</span></span>
                 </summary>
                 <div className="abs-b">
                   {w.abstract.text.split('\n\n').map((para, i) => <p key={i}>{para}</p>)}
                   {w.abstract.keywords && <p className="abs-k"><b>{d.abs.keywords}</b> {w.abstract.keywords}</p>}
+                  {w.interviewee && <p className="abs-k"><b>{d.video.who}</b> {w.interviewee}</p>}
+                  {w.video && (
+                    <div className="vid">
+                      <VideoFacade video={w.video} title={w.title} label={`${w.title} – ${d.video.show}`} />
+                      <a className="vid-l" href={w.video.url} target="_blank" rel="noopener">{d.video.open} ↗</a>
+                    </div>
+                  )}
                 </div>
               </details>
             </li>

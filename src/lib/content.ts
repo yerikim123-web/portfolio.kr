@@ -14,20 +14,31 @@ export type Writing = {
   body?: string;      // 관리자가 저장한 본문 (검색 대상)
   image?: string;     // 시선·공공역사 목록과 상세에서만. 홈과 아카이브에서는 쓰지 않는다
   date?: string;      // YYYY-MM-DD, 선택
+  dateLabel?: string; // 언어별 표기
   language?: Locale;
   performance?: string;
   venue?: string;
   source?: string;
-  type?: 'review' | 'interview' | 'thesis';
+  type?: 'review' | 'interview' | 'thesis' | 'video';
+  video?: { url: string; embed: string; thumb?: string };  // 영상 항목: 펼치면 영상이 나온다
+  interviewee?: string;
   abstract?: { text: string; keywords?: string };  // 있으면 링크 대신 펼쳐보기 목록 항목
   country?: string;   // ISO 국가 코드 (DE, KR, NL, CH)
 };
 
-type Raw = { id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis'; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>> };
+type Raw = { id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis' | 'video'; date?: string; video?: { url: string; embed: string; thumb?: string }; interviewee?: Partial<Record<Locale, string>>; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>> };
 const PARAM: Record<Locale, string> = { ko: 'kr', en: 'en', de: 'de' };
 const BASE = 'https://internationaltheatredatabase.com/article/';
 
 /* 언어별 목록. 해당 언어로 제공되는 글만 포함하고, 제목이 없으면 한국어 제목을 쓴다. 링크 끝 ?lang= 값이 언어를 결정한다. */
+/* 날짜 표기: 한국어 2026.11.28 / 영어(미국식) Nov 28, 2026 / 독일어 28.11.2026 */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export function formatDate(iso: string, lang: Locale): string {
+  const [y, m, d] = iso.split('-');
+  if (lang === 'en') return `${MON[+m - 1]} ${+d}, ${y}`;
+  if (lang === 'de') return `${d}.${m}.${y}`;
+  return `${y}.${m}.${d}`;
+}
 export function getWritings(lang: Locale): Writing[] {
   return (raw as Raw[])
     .filter((r) => r.langs.includes(lang))
@@ -40,6 +51,10 @@ export function getWritings(lang: Locale): Writing[] {
       body: r.abstract?.[lang]?.text,
       language: lang,
       type: r.type,
+      date: r.date,
+      dateLabel: r.date ? formatDate(r.date, lang) : undefined,
+      video: r.video,
+      interviewee: r.interviewee?.[lang],
       country: r.country ?? undefined,
       source: r.metaT?.[lang] ?? ([r.performanceT?.[lang] ?? r.performance, r.venueT?.[lang] ?? r.venue].filter(Boolean).join(' · ') || undefined),
     }));
@@ -54,5 +69,6 @@ export function getFeatured(lang: Locale): Writing[] {
 }
 /* 최신순. 날짜는 쓰지 않으므로 ITDb 글 번호가 큰 순서(= 목록 순서)를 유지한다. */
 export function byDateDesc(list: Writing[]): Writing[] {
-  return [...list].sort((a, b) => Number(b.id) - Number(a.id));
+  /* 날짜가 있는 항목(영상 등)은 ITDb 글보다 위에, 날짜 최신순으로 둔다. */
+  return [...list].sort((a, b) => (a.date || b.date) ? (b.date ?? '').localeCompare(a.date ?? '') : Number(b.id) - Number(a.id));
 }

@@ -76,11 +76,18 @@
   "type": {
     "review": "Review",
     "interview": "Interview",
-    "thesis": "Academic Paper"
+    "thesis": "Academic Paper",
+    "video": "Video Interview"
   },
   "abs": {
     "show": "Show abstract",
     "hide": "Hide abstract",
     "keywords": "Keywords"
+  },
+  "video": {
+    "who": "Interviewee",
+    "open": "Watch on Instagram",
+    "show": "Watch video",
+    "hide": "Hide video"
   }
 }
