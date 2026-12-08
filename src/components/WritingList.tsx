@@ -37,8 +37,13 @@ function VideoFacade({ video, title, label }: { video: NonNullable<Writing['vide
   );
 }
 
+const LG: Record<string, Record<string, string>> = {
+  ko: { ko: '한', en: '영', de: '독', fr: '불' },
+  en: { ko: 'KO', en: 'EN', de: 'DE', fr: 'FR' },
+  de: { ko: 'KO', en: 'EN', de: 'DE', fr: 'FR' },
+};
 export default function WritingList({ items }: { items: Writing[] }) {
-  const { d } = useLang();
+  const { d, lang } = useLang();
   return (
     <ul className="wl">
       {items.map((w) => {
@@ -53,11 +58,13 @@ export default function WritingList({ items }: { items: Writing[] }) {
         );
         const cn = w.country ? (d.country as Record<string, string>)[w.country] : '';
         const meta = [cn, w.source, w.dateLabel ?? ''].filter(Boolean).join(' · ');
+        const lg = w.avail?.map((l) => LG[lang][l]).join(' · ');
+        const mt = (meta || lg) ? <span className="wl-m">{meta}{lg && <span className={meta ? 'wl-lg' : 'wl-lg nm'}>{lg}</span>}</span> : null;
         const inner = (
           <>
             <span className="wl-cat">{tag}</span>
             <FitTitle text={w.title} />
-            {meta && <span className="wl-m">{meta}</span>}
+            {mt}
             <span className="wl-r" aria-hidden="true">{d.archive.read} ↗</span>
           </>
         );
@@ -96,7 +103,7 @@ export default function WritingList({ items }: { items: Writing[] }) {
                 <summary className="wl-sum">
                   <span className="wl-cat">{tag}</span>
                   <FitTitle text={w.title} />
-                  {meta && <span className="wl-m">{meta}</span>}
+                  {mt}
                   <span className="wl-r" aria-hidden="true"><span className="o-c">{w.video ? d.video.show : d.abs.show}</span><span className="o-o">{w.video ? d.video.hide : d.abs.hide}</span></span>
                 </summary>
                 <div className="abs-b">

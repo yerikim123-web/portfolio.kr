@@ -27,10 +27,11 @@ export type Writing = {
   video?: { url: string; embed: string; thumb?: string };  // 영상 항목: 펼치면 영상이 나온다
   interviewee?: string;
   abstract?: { text: string; keywords?: string };  // 있으면 링크 대신 펼쳐보기 목록 항목
+  avail?: string[];   // ITDb에서 제공되는 언어 (ko·en·de·fr)
   country?: string;   // ISO 국가 코드 (DE, KR, NL, CH)
 };
 
-type Raw = { id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis' | 'video' | 'project'; sortKey?: string; project?: Partial<Record<Locale, Project>>; date?: string; video?: { url: string; embed: string; thumb?: string }; interviewee?: Partial<Record<Locale, string>>; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>> };
+type Raw = { avail?: string[]; id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis' | 'video' | 'project'; sortKey?: string; project?: Partial<Record<Locale, Project>>; date?: string; video?: { url: string; embed: string; thumb?: string }; interviewee?: Partial<Record<Locale, string>>; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>> };
 const PARAM: Record<Locale, string> = { ko: 'kr', en: 'en', de: 'de' };
 const BASE = 'https://internationaltheatredatabase.com/article/';
 
@@ -62,6 +63,7 @@ export function getWritings(lang: Locale): Writing[] {
       video: r.video,
       interviewee: r.interviewee?.[lang],
       country: r.country ?? undefined,
+      avail: r.avail,
       source: r.metaT?.[lang] ?? ([r.performanceT?.[lang] ?? r.performance, r.venueT?.[lang] ?? r.venue].filter(Boolean).join(' · ') || undefined),
     }));
 }
