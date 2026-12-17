@@ -45,6 +45,29 @@
     }
   },
   {
+    "id": "474",
+    "category": "perspectives",
+    "langs": [
+      "ko",
+      "en",
+      "de"
+    ],
+    "titles": {
+      "ko": "터널의 끝에서 기어코 '함께' 부르는 노래",
+      "en": "The Song We Sing Together, Against All Odds",
+      "de": "Ein Lied, das wir trotz allem gemeinsam singen"
+    },
+    "performance": "Halsweh und Heiterkeit",
+    "venue": "Westflügel Leipzig, FITZ Center for Puppetry",
+    "country": "DE",
+    "type": "review",
+    "avail": [
+      "ko",
+      "en",
+      "de"
+    ]
+  },
+  {
     "id": "472",
     "category": "public-history",
     "langs": [
