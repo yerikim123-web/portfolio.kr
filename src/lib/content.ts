@@ -1,5 +1,6 @@
 import type { Locale } from '@/i18n';
 import raw from '@/data/writings.json';
+import articles from '@/data/articles.json';
 
 /* 실제 글은 운영자가 제공한 것만 넣는다. 분류는 시선과 공공역사 두 가지뿐이다(글 유형 없음). */
 export type Category = 'perspectives' | 'public-history';
@@ -11,7 +12,7 @@ export type Writing = {
   title: string;
   category: Category;
   url?: string;       // 외부 링크. 외부 URL 또는 내부 글(slug) 중 하나는 필수
-  slug?: string;      // 내부 글이면 /journal/works/:slug
+  slug?: string;      // 내부 글이면 /journal/read/?id=:slug
   summary?: string;
   body?: string;      // 관리자가 저장한 본문 (검색 대상)
   image?: string;     // 시선·공공역사 목록과 상세에서만. 홈과 아카이브에서는 쓰지 않는다
@@ -30,6 +31,11 @@ export type Writing = {
   avail?: string[];   // ITDb에서 제공되는 언어 (ko·en·de·fr)
   country?: string;   // ISO 국가 코드 (DE, KR, NL, CH)
 };
+
+/* 사이트 안에서 읽는 글(ITDb에 올리지 않는 글). 본문은 articles.json에 글 번호별·언어별로 넣는다. */
+const ART = articles as Record<string, Partial<Record<Locale, string>>>;
+export const articleLangs = (id: string): Locale[] => (['ko', 'en', 'de'] as Locale[]).filter((l) => !!ART[id]?.[l]);
+export const articleBody = (id: string, lang: Locale): string | undefined => ART[id]?.[lang];
 
 type Raw = { avail?: string[]; id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis' | 'video' | 'project'; sortKey?: string; project?: Partial<Record<Locale, Project>>; date?: string; video?: { url: string; embed: string; thumb?: string }; interviewee?: Partial<Record<Locale, string>>; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>> };
 const PARAM: Record<Locale, string> = { ko: 'kr', en: 'en', de: 'de' };
@@ -51,9 +57,10 @@ export function getWritings(lang: Locale): Writing[] {
       id: r.id,
       title: r.titles[lang] ?? (lang === 'de' ? r.titles.en : undefined) ?? r.titles.ko ?? '',
       category: r.category,
-      url: r.abstract || r.project ? undefined : `${BASE}${r.id}?lang=${PARAM[r.linkLang?.[lang] ?? lang]}`,
+      slug: ART[r.id] ? r.id : undefined,
+      url: r.abstract || r.project || ART[r.id] ? undefined : `${BASE}${r.id}?lang=${PARAM[r.linkLang?.[lang] ?? lang]}`,
       abstract: r.abstract?.[lang],
-      body: r.abstract?.[lang]?.text ?? r.project?.[lang]?.summary,
+      body: r.abstract?.[lang]?.text ?? r.project?.[lang]?.summary ?? ART[r.id]?.[lang],
       language: lang,
       type: r.type,
       date: r.date,

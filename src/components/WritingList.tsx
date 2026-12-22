@@ -65,7 +65,7 @@ export default function WritingList({ items }: { items: Writing[] }) {
             <span className="wl-cat">{tag}</span>
             <FitTitle text={w.title} />
             {mt}
-            <span className="wl-r" aria-hidden="true">{d.archive.read} ↗</span>
+            <span className="wl-r" aria-hidden="true">{d.archive.read} {w.url ? '↗' : '→'}</span>
           </>
         );
         if (w.project) {
@@ -123,7 +123,7 @@ export default function WritingList({ items }: { items: Writing[] }) {
         }
         return (
           <li key={w.id}>
-            {w.url ? <a href={w.url} target="_blank" rel="noopener">{inner}</a> : <Link href={`/journal/works/${w.slug}/`}>{inner}</Link>}
+            {w.url ? <a href={w.url} target="_blank" rel="noopener">{inner}</a> : <Link href={`/journal/read/?id=${w.slug}`}>{inner}</Link>}
           </li>
         );
       })}
