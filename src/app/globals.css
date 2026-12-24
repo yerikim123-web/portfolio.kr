@@ -106,8 +106,9 @@ html[lang="ko"] .jintro.inner .lead{word-break:keep-all}
 .wl{list-style:none;display:flex;flex-direction:column;gap:var(--s4)}
 .wl a,.wl .wl-sum{display:grid;grid-template-columns:var(--tagw,9em) minmax(0,1fr) auto;gap:2px var(--s3);align-items:baseline;min-height:44px}
 html[lang="ko"] .wl a,html[lang="ko"] .wl .abs,html[lang="ko"] .wl .proj{--tagw:8.5em}
-html[lang="en"] .wl a,html[lang="en"] .wl .abs,html[lang="en"] .wl .proj{--tagw:9.5em}
-html[lang="de"] .wl a,html[lang="de"] .wl .abs,html[lang="de"] .wl .proj{--tagw:12.5em}
+html[lang="en"] .wl a,html[lang="en"] .wl .abs,html[lang="en"] .wl .proj{--tagw:8em}
+html[lang="de"] .wl a,html[lang="de"] .wl .abs,html[lang="de"] .wl .proj{--tagw:8.3em}
+html[lang="de"] .wl-cat .t2{white-space:normal}
 .wl a:hover .wl-t,.wl .wl-sum:hover .wl-t{background:var(--yellow)}
 .wl-cat{font-size:12px;line-height:1.6;color:var(--soft);letter-spacing:.02em;white-space:nowrap}
 .wl-cat .t1,.wl-cat .t2{display:block}.wl-cat .sep{display:none}

@@ -45,6 +45,29 @@
     }
   },
   {
+    "id": "484",
+    "category": "perspectives",
+    "langs": [
+      "ko",
+      "en",
+      "de"
+    ],
+    "titles": {
+      "ko": "길 잃은 작가가 다시 펜을 잡기까지",
+      "en": "When a lost writer begins to write again",
+      "de": "Wenn ein verlorener Schriftsteller wieder zu schreiben beginnt"
+    },
+    "performance": "Das Ende ist nah",
+    "venue": "Schauspiel Essen",
+    "country": "DE",
+    "type": "review",
+    "avail": [
+      "ko",
+      "en",
+      "de"
+    ]
+  },
+  {
     "id": "474",
     "category": "perspectives",
     "langs": [
