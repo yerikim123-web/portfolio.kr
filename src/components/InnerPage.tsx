@@ -8,7 +8,12 @@ import { byDateDesc, getWritings } from '@/lib/content';
 
 export default function InnerPage({ kind }: { kind: 'perspectives' | 'public-history' | 'archive' }) {
   const { d, lang } = useLang();
-  const items = useMemo(() => byDateDesc(getWritings(lang).filter((w) => kind === 'archive' || w.category === kind)), [kind, lang]);
+  const items = useMemo(() => {
+    const list = byDateDesc(getWritings(lang).filter((w) => kind === 'archive' || w.category === kind));
+    /* 공공역사는 공연 리뷰 → 논문 → 그 외(인터뷰·영상) 순. 같은 종류 안에서는 최신순을 유지한다. */
+    const rank = (t?: string) => (t === 'review' ? 0 : t === 'thesis' ? 1 : 2);
+    return kind === 'public-history' ? [...list].sort((a, b) => rank(a.type) - rank(b.type)) : list;
+  }, [kind, lang]);
   const [tf, setTf] = useState<'all' | 'review' | 'interview' | 'thesis' | 'video'>('all');
   const types = (['all', 'review', 'interview', 'thesis', 'video'] as const).map((k) => ({ k, n: k === 'all' ? items.length : items.filter((w) => w.type === k).length }));
   const shown = kind !== 'archive' && tf !== 'all' ? items.filter((w) => w.type === tf) : items;

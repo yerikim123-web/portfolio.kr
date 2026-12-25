@@ -68,10 +68,22 @@
     "contact": "Contact"
   },
   "country": {
+    "AT": "Austria",
     "DE": "Germany",
     "KR": "South Korea",
     "NL": "Netherlands",
     "CH": "Switzerland"
+  },
+  "article": {
+    "perfH": "Performance",
+    "crH": "Creatives",
+    "actor": "Actor",
+    "only": "This article is only available in {l}.",
+    "ln": {
+      "ko": "Korean",
+      "en": "English",
+      "de": "German"
+    }
   },
   "type": {
     "review": "Review",

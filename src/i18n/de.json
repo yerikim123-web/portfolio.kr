@@ -68,10 +68,22 @@
     "contact": "Kontakt"
   },
   "country": {
+    "AT": "Österreich",
     "DE": "Deutschland",
     "KR": "Südkorea",
     "NL": "Niederlande",
     "CH": "Schweiz"
+  },
+  "article": {
+    "perfH": "Inszenierung",
+    "crH": "Kreative",
+    "actor": "Schauspieler",
+    "only": "Dieser Beitrag ist nur auf {l} verfügbar.",
+    "ln": {
+      "ko": "Koreanisch",
+      "en": "Englisch",
+      "de": "Deutsch"
+    }
   },
   "type": {
     "review": "Rezension",

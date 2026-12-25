@@ -12,7 +12,7 @@ export type Writing = {
   title: string;
   category: Category;
   url?: string;       // 외부 링크. 외부 URL 또는 내부 글(slug) 중 하나는 필수
-  slug?: string;      // 내부 글이면 /journal/read/?id=:slug
+  slug?: string;      // 내부 글이면 /journal/read/:slug/ (글 번호 no)
   summary?: string;
   body?: string;      // 관리자가 저장한 본문 (검색 대상)
   image?: string;     // 시선·공공역사 목록과 상세에서만. 홈과 아카이브에서는 쓰지 않는다
@@ -29,15 +29,19 @@ export type Writing = {
   interviewee?: string;
   abstract?: { text: string; keywords?: string };  // 있으면 링크 대신 펼쳐보기 목록 항목
   avail?: string[];   // ITDb에서 제공되는 언어 (ko·en·de·fr)
+  related?: { performance?: string; performanceName?: string; venueName?: string; creatives?: { url: string; name: string }[] };  // ITDb 공연·인물 링크(사이트 안 글)
   country?: string;   // ISO 국가 코드 (DE, KR, NL, CH)
 };
 
 /* 사이트 안에서 읽는 글(ITDb에 올리지 않는 글). 본문은 articles.json에 글 번호별·언어별로 넣는다. */
 const ART = articles as Record<string, Partial<Record<Locale, string>>>;
 export const articleLangs = (id: string): Locale[] => (['ko', 'en', 'de'] as Locale[]).filter((l) => !!ART[id]?.[l]);
+/* 주소 /journal/read/1/ 의 숫자 = writings.json 항목의 "no" */
+export const articleNos = (): string[] => (raw as Raw[]).filter((r) => ART[r.id] && r.no != null).map((r) => String(r.no));
+export const articleIdByNo = (no: string): string | undefined => (raw as Raw[]).find((r) => ART[r.id] && String(r.no) === no)?.id;
 export const articleBody = (id: string, lang: Locale): string | undefined => ART[id]?.[lang];
 
-type Raw = { avail?: string[]; id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis' | 'video' | 'project'; sortKey?: string; project?: Partial<Record<Locale, Project>>; date?: string; video?: { url: string; embed: string; thumb?: string }; interviewee?: Partial<Record<Locale, string>>; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>> };
+type Raw = { no?: number; avail?: string[]; id: string; category: Category; langs: string[]; titles: Partial<Record<Locale, string>>; performance: string | null; venue: string | null; performanceT?: Partial<Record<Locale, string>>; venueT?: Partial<Record<Locale, string>>; linkLang?: Partial<Record<Locale, Locale>>; country?: string | null; type?: 'review' | 'interview' | 'thesis' | 'video' | 'project'; sortKey?: string; project?: Partial<Record<Locale, Project>>; date?: string; video?: { url: string; embed: string; thumb?: string }; interviewee?: Partial<Record<Locale, string>>; abstract?: Partial<Record<Locale, { text: string; keywords?: string }>>; metaT?: Partial<Record<Locale, string>>; related?: { performance?: string; creatives?: { url: string; name: Partial<Record<Locale, string>> }[] } };
 const PARAM: Record<Locale, string> = { ko: 'kr', en: 'en', de: 'de' };
 const BASE = 'https://internationaltheatredatabase.com/article/';
 
@@ -57,7 +61,7 @@ export function getWritings(lang: Locale): Writing[] {
       id: r.id,
       title: r.titles[lang] ?? (lang === 'de' ? r.titles.en : undefined) ?? r.titles.ko ?? '',
       category: r.category,
-      slug: ART[r.id] ? r.id : undefined,
+      slug: ART[r.id] && r.no != null ? String(r.no) : undefined,
       url: r.abstract || r.project || ART[r.id] ? undefined : `${BASE}${r.id}?lang=${PARAM[r.linkLang?.[lang] ?? lang]}`,
       abstract: r.abstract?.[lang],
       body: r.abstract?.[lang]?.text ?? r.project?.[lang]?.summary ?? ART[r.id]?.[lang],
@@ -71,6 +75,7 @@ export function getWritings(lang: Locale): Writing[] {
       interviewee: r.interviewee?.[lang],
       country: r.country ?? undefined,
       avail: r.avail,
+      related: r.related ? { performance: r.related.performance, performanceName: r.performanceT?.[lang] ?? r.performance ?? undefined, venueName: r.venueT?.[lang] ?? r.venue ?? undefined, creatives: r.related.creatives?.map((c) => ({ url: c.url, name: c.name[lang] ?? c.name.en ?? c.name.ko ?? '' })) } : undefined,
       source: r.metaT?.[lang] ?? ([r.performanceT?.[lang] ?? r.performance, r.venueT?.[lang] ?? r.venue].filter(Boolean).join(' · ') || undefined),
     }));
 }

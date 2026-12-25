@@ -212,24 +212,41 @@ html[lang="ko"] .proj-b{word-break:keep-all}
 
 /* 사이트 안에서 읽는 글 */
 .ar{padding:var(--s3) 0 var(--s7)}
-.ar-back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--soft)}
+.ar-back{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--soft)}
 .ar-back:hover{background:var(--yellow);color:var(--ink)}
-.ar-tag{margin-top:var(--s3);font-size:13px;color:var(--soft);letter-spacing:.02em}
-.ar-h{margin-top:var(--s1);max-width:24em;font-size:clamp(28px,3vw,40px);line-height:1.25;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
-.ar-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:var(--s3);font-size:14px;color:var(--soft)}
-.ar-lg{padding:1px 9px;border:1px solid #D9D6CF;border-radius:2px;font-size:12px;color:var(--ink)}
-.ar-b{max-width:680px;margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid #E5E2DC;font-size:17px;line-height:1.95}
+.ar-tag{margin-top:var(--s3);font-size:12px;color:var(--soft);letter-spacing:.02em}
+.ar-h{margin-top:var(--s1);max-width:24em;font-size:clamp(24px,2.6vw,28px);line-height:1.25;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+.ar-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:var(--s3);font-size:13px;color:var(--soft)}
+.ar-lg{padding:1px 8px;border:1px solid #D9D6CF;border-radius:2px;font-size:12px;color:var(--ink)}
+.ar-b{max-width:680px;margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid #E5E2DC;font-size:14px;line-height:1.75;letter-spacing:-.005em}
 .ar-b[lang="ko"]{word-break:keep-all}
 .ar-b[lang="de"]{hyphens:auto}
-.ar-b p+p,.ar-b ul+p,.ar-b p+ul,.ar-b blockquote+p,.ar-b p+blockquote,.ar-b figure+p,.ar-b p+figure{margin-top:var(--s4)}
-.ar-b h2{margin-top:var(--s6);margin-bottom:var(--s2);font-size:22px;line-height:1.4;font-weight:700;letter-spacing:-.01em}
-.ar-b h3{margin-top:var(--s5);margin-bottom:var(--s1);font-size:18px;line-height:1.5;font-weight:700}
+.ar-b p+p,.ar-b ul+p,.ar-b p+ul,.ar-b blockquote+p,.ar-b p+blockquote,.ar-b figure+p,.ar-b p+figure{margin-top:18px}
+.ar-b h2{margin-top:28px;margin-bottom:6px;font-size:18px;line-height:1.4;font-weight:700;letter-spacing:-.01em}
+.ar-b h3{margin-top:22px;margin-bottom:4px;font-size:15px;line-height:1.5;font-weight:700}
 .ar-b h2:first-child,.ar-b h3:first-child{margin-top:0}
 .ar-b ul{margin-top:var(--s3);padding-left:1.3em}
 .ar-b li+li{margin-top:6px}
 .ar-b blockquote{margin-top:var(--s4);padding:2px 0 2px var(--s3);border-left:3px solid var(--yellow);color:var(--soft)}
-.ar-b figure{margin:var(--s5) 0}
+.ar-b figure{margin:24px 0}
 .ar-b figure img{display:block;max-width:100%;height:auto}
-.ar-b figcaption{margin-top:8px;font-size:13px;line-height:1.6;color:var(--soft)}
+.ar-b figcaption{margin-top:8px;font-size:12px;line-height:1.6;color:var(--soft)}
 .ar-b a{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
 .ar-b a:hover{background:var(--yellow)}
+.ar-note{margin-top:var(--s2);font-size:12px;color:var(--soft)}
+.ar-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.ar-side{margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid #E5E2DC}
+.ar-sg+.ar-sg{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid #B9B5AC}
+.ar-sg h2{margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.ar-sg a{display:block;padding:2px 0}
+.ar-sg a+a{margin-top:8px}
+.ar-sg a span{font-size:13px;line-height:1.5;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+.ar-sg a:hover span{background:var(--yellow)}
+.ar-sg small{display:block;margin-top:2px;font-size:11px;color:var(--soft)}
+.ar-b figure img{max-height:640px;width:auto}
+.ar-b p.ar-credit{margin-top:24px;font-size:12px;line-height:1.6;color:var(--soft)}
+@media (min-width:1000px){.ar-grid{grid-template-columns:minmax(0,680px) minmax(160px,1fr);column-gap:48px}.ar-side{position:sticky;top:24px;align-self:start}}
+.ar-b sup{margin-left:1px;font-size:.7em;line-height:0;vertical-align:super}
+.ar-b ol.ar-fn{margin-top:20px;padding:12px 0 0;border-top:1px solid #E5E2DC;list-style:none;font-size:10px;line-height:1.55;color:var(--soft);overflow-wrap:anywhere}
+.ar-fn li+li{margin-top:6px}
+.ar-fn li span{display:inline-block;min-width:1.4em}

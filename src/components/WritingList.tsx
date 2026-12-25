@@ -123,7 +123,7 @@ export default function WritingList({ items }: { items: Writing[] }) {
         }
         return (
           <li key={w.id}>
-            {w.url ? <a href={w.url} target="_blank" rel="noopener">{inner}</a> : <Link href={`/journal/read/?id=${w.slug}`}>{inner}</Link>}
+            {w.url ? <a href={w.url} target="_blank" rel="noopener">{inner}</a> : <Link href={`/journal/read/${w.slug}/`}>{inner}</Link>}
           </li>
         );
       })}

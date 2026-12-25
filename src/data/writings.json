@@ -45,6 +45,51 @@
     }
   },
   {
+    "id": "1001",
+    "no": 1,
+    "date": "2026-03-03",
+    "category": "perspectives",
+    "langs": [
+      "ko",
+      "en",
+      "de"
+    ],
+    "titles": {
+      "ko": "보이지 않는 바다를 건너는 법",
+      "en": "Crossing the Invisible Sea",
+      "de": "Wie man ein unsichtbares Meer überquert"
+    },
+    "performance": "라이프 오브 파이",
+    "venue": "서울 GS아트센터",
+    "performanceT": {
+      "en": "Life of Pi",
+      "de": "Life of Pi"
+    },
+    "venueT": {
+      "en": "GS Arts Center, Seoul",
+      "de": "GS Arts Center, Seoul"
+    },
+    "country": "KR",
+    "type": "review",
+    "related": {
+      "performance": "https://internationaltheatredatabase.com/performances/1048",
+      "creatives": [
+        {
+          "url": "https://internationaltheatredatabase.com/creatives/10064",
+          "name": {
+            "ko": "박강현",
+            "en": "Kanghyun Park"
+          }
+        }
+      ]
+    },
+    "avail": [
+      "ko",
+      "en",
+      "de"
+    ]
+  },
+  {
     "id": "484",
     "category": "perspectives",
     "langs": [
@@ -84,6 +129,34 @@
     "venue": "Westflügel Leipzig, FITZ Center for Puppetry",
     "country": "DE",
     "type": "review",
+    "avail": [
+      "ko",
+      "en",
+      "de"
+    ]
+  },
+  {
+    "id": "1002",
+    "no": 2,
+    "date": "2026-12-08",
+    "category": "public-history",
+    "langs": [
+      "ko",
+      "en",
+      "de"
+    ],
+    "titles": {
+      "ko": "사라진 아이들은 어디에 남는가",
+      "en": "Where do the children who disappeared remain?",
+      "de": "Wo bleiben die verschwundenen Kinder?"
+    },
+    "performance": "Die größere Hoffnung",
+    "venue": "Wiener Akademietheater (Burgtheater)",
+    "country": "AT",
+    "type": "review",
+    "related": {
+      "performance": "https://www.burgtheater.at/veranstaltungen/die-groessere-hoffnung/2026-12-04"
+    },
     "avail": [
       "ko",
       "en",
