@@ -12,7 +12,7 @@ export default function Header() {
   /* 주소에 journal이 들어간 저널 전용 사이트에서는 업무 포트폴리오 전환 버튼을 숨기고 로고·집 버튼을 저널 첫 화면으로 보낸다. */
   const [jo, setJo] = useState(false);
   useEffect(() => { setJo(/journal/i.test(location.hostname)); }, []);
-  const homeHref = jo ? '/journal/' : '/home/';
+  const homeHref = jo ? '/' : '/home/';
   return (
     <header className="hd">
       <div className="wrap hd-in">

@@ -250,3 +250,21 @@ html[lang="ko"] .proj-b{word-break:keep-all}
 .ar-b ol.ar-fn{margin-top:20px;padding:12px 0 0;border-top:1px solid #E5E2DC;list-style:none;font-size:10px;line-height:1.55;color:var(--soft);overflow-wrap:anywhere}
 .ar-fn li+li{margin-top:6px}
 .ar-fn li span{display:inline-block;min-width:1.4em}
+/* 저널 전용 사이트 첫 화면: 업무 포트폴리오 메인처럼 이름·소개를 크게 */
+.jhero{background:#F7F3E8;padding:72px 0 64px}
+.jhero-name{margin-left:-.055em;font-size:clamp(2rem,4vw,3.1rem);font-weight:700;line-height:1.1;letter-spacing:-.035em}
+.jhero-copy{margin-top:24px;font-size:clamp(1.2rem,2.1vw,1.65rem);line-height:1.55;letter-spacing:-.02em}
+html[lang="ko"] .jhero-copy{word-break:keep-all}
+.jintro.afterhero{padding-top:var(--s5)}
+.jhome-grid{display:grid;gap:var(--s3);margin-top:var(--s3)}
+.jhome-sub{display:grid;gap:var(--s3)}
+.jhome-sub .cat{min-height:0;padding:var(--s3) var(--s4)}
+.jhome-sub .cfoot{padding-top:var(--s3)}
+.cat.all{background:#EDE6D3;border-color:#EDE6D3;min-height:0}
+.cat.all:hover{border-color:#8a857b}
+.cat.all h2{font-size:clamp(30px,3.6vw,42px);font-weight:600}
+.cat.all:hover h2{background:transparent}
+.cat.all p{color:#4A4639;font-size:16px}
+.cat.all .cta{background:var(--ink);color:#fff}
+@media (min-width:768px){.jhome-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.cat.all{padding:var(--s5)}}
+@media (max-width:767px){.jhero{padding:48px 0 44px}}
