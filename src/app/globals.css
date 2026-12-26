@@ -292,3 +292,9 @@ html[lang="ko"] .jhero-copy{word-break:keep-all}
 .wl>li:first-child{border-top:1px solid #E5E2DC}
 .wl a,.wl .wl-sum{padding:var(--s3) 12px;margin:0 -12px}
 .wl a:hover,.wl .wl-sum:hover{background:#F7F3E8}
+/* 검색창과 정렬 선택을 한 줄에 */
+.ctl-r{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.ctl .tf+.ctl-r{margin-left:auto}
+.ctl-r .srch{flex:1 1 300px;max-width:420px}
+.ctl-r .psz select{min-height:52px;padding:0 12px;font-size:14px}
+@media (max-width:767px){.ctl .tf+.ctl-r{margin-left:0;flex-basis:100%}.ctl-r .srch{max-width:none}}

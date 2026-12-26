@@ -54,27 +54,24 @@ export default function InnerPage({ kind }: { kind: 'perspectives' | 'public-his
                 </button>
               ))}
             </div>
-            <div className="srch">
-              <label className="sr" htmlFor="iq">{d.archive.search}</label>
-              <form className="sbox" role="search" onSubmit={(e) => e.preventDefault()}>
-                <input id="iq" type="search" placeholder={d.archive.placeholder} value={q} onChange={(e) => setQ(e.target.value)} />
-                <button type="submit">{d.archive.submit}</button>
-              </form>
-              {q.trim() !== '' && <button type="button" className="clr" onClick={() => setQ('')}>{d.archive.clear}</button>}
+            <div className="ctl-r">
+              <div className="srch">
+                <label className="sr" htmlFor="iq">{d.archive.search}</label>
+                <form className="sbox" role="search" onSubmit={(e) => e.preventDefault()}>
+                  <input id="iq" type="search" placeholder={d.archive.placeholder} value={q} onChange={(e) => setQ(e.target.value)} />
+                  <button type="submit">{d.archive.submit}</button>
+                </form>
+                {q.trim() !== '' && <button type="button" className="clr" onClick={() => setQ('')}>{d.archive.clear}</button>}
+              </div>
+              <label className="psz">
+                <span className="sr">{d.archive.sort}</span>
+                <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortMode)}>
+                  <option value="new">{d.archive.sortNew}</option>
+                  <option value="old">{d.archive.sortOld}</option>
+                  <option value="abc">{d.archive.sortAbc}</option>
+                </select>
+              </label>
             </div>
-          </div>
-        )}
-        {kind !== 'archive' && items.length > 0 && (
-          <div className="rowc">
-            <p className="cnt" aria-live="polite">{lang === 'ko' ? `${shown.length}${d.archive.count}` : `${shown.length} ${d.archive.count}`}</p>
-            <label className="psz">
-              <span className="sr">{d.archive.sort}</span>
-              <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortMode)}>
-                <option value="new">{d.archive.sortNew}</option>
-                <option value="old">{d.archive.sortOld}</option>
-                <option value="abc">{d.archive.sortAbc}</option>
-              </select>
-            </label>
           </div>
         )}
         {kind === 'archive' ? <ArchiveList /> : shown.length === 0 ? <p className="muted" role="status">{items.length === 0 ? empty : d.archive.none}</p> : <WritingList items={pageItems} />}
