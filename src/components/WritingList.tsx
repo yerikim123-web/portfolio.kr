@@ -57,9 +57,9 @@ export default function WritingList({ items }: { items: Writing[] }) {
           </>
         );
         const cn = w.country ? (d.country as Record<string, string>)[w.country] : '';
-        const meta = [cn, w.source, w.dateLabel ?? ''].filter(Boolean).join(' · ');
+        const meta = [w.dateLabel ?? '', cn, w.source].filter(Boolean);
         const lg = w.avail?.map((l) => LG[lang][l]).join(' · ');
-        const mt = (meta || lg) ? <span className="wl-m">{meta}{lg && <span className={meta ? 'wl-lg' : 'wl-lg nm'}>{lg}</span>}</span> : null;
+        const mt = (meta.length || lg) ? <span className="wl-m">{meta.map((x, i) => <span key={i} className="mp">{x}</span>)}{lg && <span className={meta.length ? 'wl-lg' : 'wl-lg nm'}>{lg}</span>}</span> : null;
         const inner = (
           <>
             <span className="wl-cat">{tag}</span>

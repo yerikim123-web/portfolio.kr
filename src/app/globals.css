@@ -119,7 +119,7 @@ html[lang="ko"] .wl-cat .t1,html[lang="ko"] .wl-cat .t2,html[lang="ko"] .wl-cat 
 .wl a:hover .wl-r,.wl .wl-sum:hover .wl-r{background-size:100% 100%}
 .wl-m{grid-column:2;grid-row:2;font-size:12px;color:var(--soft)}
 @media (min-width:768px){.wl a,.wl .wl-sum{align-content:start}.wl-cat{grid-column:1;grid-row:1 / span 2}.wl-t{grid-column:2;grid-row:1}}
-.wl-lg{margin-left:10px;padding-left:10px;border-left:1px solid var(--line);letter-spacing:.04em}.wl-lg.nm{margin-left:0;padding-left:0;border-left:0}
+.wl-lg{margin-left:10px;padding-left:10px;border-left:1px solid #CFCBC2;letter-spacing:.04em}.wl-lg.nm{margin-left:0;padding-left:0;border-left:0}
 @media (max-width:767px){.wl-cat .t1,.wl-cat .t2{display:inline}.wl-cat .sep{display:inline}.wl a,.wl .wl-sum{display:block}.wl-t{display:block}.wl-cat{display:inline-block;margin-right:8px;vertical-align:1px}.wl-m{display:block;margin-top:4px}.wl-r{display:inline-block;margin-top:8px}}
 
 /* archive */
@@ -268,3 +268,27 @@ html[lang="ko"] .jhero-copy{word-break:keep-all}
 .cat.all .cta{background:var(--ink);color:#fff}
 @media (min-width:768px){.jhome-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.cat.all{padding:var(--s5)}}
 @media (max-width:767px){.jhero{padding:48px 0 44px}}
+
+.rowr{display:flex;gap:var(--s2);align-items:center}
+.ctl .tf{margin:0}
+.ctl .tf+.srch{margin-left:auto}
+@media (max-width:767px){.ctl .tf+.srch{margin-left:0;flex-basis:100%;max-width:none}}
+.ar-bc{display:flex;flex-wrap:wrap;align-items:center;min-height:44px;font-size:13px;color:var(--soft)}
+.ar-bc a:hover{background:var(--yellow);color:var(--ink)}
+.ar-bc .sep{margin:0 9px;color:#B9B5AC}
+.ar-bc+.ar-h{margin-top:var(--s2)}
+.wl-m .mp+.mp{margin-left:10px;padding-left:10px;border-left:1px solid #CFCBC2}
+
+/* 페이지 번호 « ‹ 1 2 3 › » */
+.pager{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:var(--s6)}
+.pager button{min-width:40px;min-height:40px;padding:0 10px;border:1px solid transparent;background:none;font-size:14px;font-weight:500;color:var(--ink)}
+.pager button:hover:not(:disabled){background:var(--yellow)}
+.pager button[aria-current="page"]{background:var(--yellow);font-weight:700}
+.pager button:disabled{color:#b9b4a8;cursor:default}
+.pager .dots{min-width:24px;text-align:center;color:var(--soft)}
+/* 목록: 줄 구분선 + 마우스를 올리면 줄 전체가 연하게 칠해져서 읽기 버튼과 연결돼 보이게 */
+.wl{gap:0}
+.wl>li{border-bottom:1px solid #E5E2DC}
+.wl>li:first-child{border-top:1px solid #E5E2DC}
+.wl a,.wl .wl-sum{padding:var(--s3) 12px;margin:0 -12px}
+.wl a:hover,.wl .wl-sum:hover{background:#F7F3E8}

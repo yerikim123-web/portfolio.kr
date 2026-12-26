@@ -43,7 +43,7 @@
   "publicHistory": {
     "title": "Public History",
     "short": "Work exploring how history is communicated and remembered",
-    "desc": "Public History explores how the past is communicated, interpreted, and experienced beyond academia.\nIts practices span museums and exhibitions, journalism, digital media, performance, and other public settings.\n\nThis section brings together work focusing particularly on documentary theatre and historical drama, and on how performance represents the past and shapes collective memory.",
+    "desc": "Public History explores how the past is communicated, interpreted, and experienced beyond academia.\nIts practices span museums and exhibitions, journalism, digital media, performance, and other public settings.\nThis section brings together work focusing particularly on documentary theatre and historical drama, and on how performance represents the past and shapes collective memory.",
     "projects": "Work",
     "empty": "Work is coming soon.",
     "cta": "Browse work"
@@ -56,12 +56,18 @@
     "empty": "No writing has been published yet.",
     "prev": "Previous",
     "next": "Next",
+    "first": "First",
+    "last": "Last",
     "all": "All",
     "clear": "Clear",
     "count": "Articles",
     "perPage": "{n} per page",
     "submit": "Search",
-    "read": "Read"
+    "read": "Read",
+    "sort": "Sort",
+    "sortNew": "Newest first",
+    "sortOld": "Oldest first",
+    "sortAbc": "A–Z"
   },
   "aboutText": [
     "The process of bringing a story to the stage, and the contexts behind it, are at the heart of this work. It follows the thoughts and choices of the people who create performances, as well as the stories and questions that emerge on stage, documenting and interpreting them through writing.",

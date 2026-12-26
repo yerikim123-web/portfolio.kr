@@ -43,7 +43,7 @@
   "publicHistory": {
     "title": "Public History",
     "short": "Arbeiten darüber, wie Geschichte vermittelt und erinnert wird",
-    "desc": "Public History beschäftigt sich damit, wie Geschichte außerhalb der Wissenschaft vermittelt, interpretiert und erfahren wird.\nDas Fach umfasst unter anderem Museen und Ausstellungen, Journalismus, digitale Medien und darstellende Kunst.\n\nDieser Bereich versammelt Arbeiten, die sich insbesondere mit dokumentarischem Theater und historischen Theaterstücken sowie mit der Darstellung von Vergangenheit und der Prägung kollektiver Erinnerung durch Aufführungen befassen.",
+    "desc": "Public History beschäftigt sich damit, wie Geschichte außerhalb der Wissenschaft vermittelt, interpretiert und erfahren wird.\nDas Fach umfasst unter anderem Museen und Ausstellungen, Journalismus, digitale Medien und darstellende Kunst.\nDieser Bereich versammelt Arbeiten, die sich insbesondere mit dokumentarischem Theater und historischen Theaterstücken sowie mit der Darstellung von Vergangenheit und der Prägung kollektiver Erinnerung durch Aufführungen befassen.",
     "projects": "Arbeiten",
     "empty": "Arbeiten folgen in Kürze.",
     "cta": "Arbeiten ansehen"
@@ -56,12 +56,18 @@
     "empty": "Es wurden noch keine Texte veröffentlicht.",
     "prev": "Zurück",
     "next": "Weiter",
+    "first": "Erste",
+    "last": "Letzte",
     "all": "Alle",
     "clear": "Zurücksetzen",
     "count": "Texte",
     "perPage": "{n} pro Seite",
     "submit": "Suchen",
-    "read": "Lesen"
+    "read": "Lesen",
+    "sort": "Sortierung",
+    "sortNew": "Neueste zuerst",
+    "sortOld": "Älteste zuerst",
+    "sortAbc": "A–Z"
   },
   "aboutText": [
     "Im Mittelpunkt steht das Interesse daran, wie eine Geschichte auf die Bühne gelangt und welche Zusammenhänge dahinterstehen. Die Texte beschäftigen sich mit den Gedanken und Entscheidungen der Menschen, die Aufführungen gestalten, sowie mit den Geschichten und Fragen, die auf der Bühne sichtbar werden. Sie halten diese Beobachtungen fest und setzen sich mit ihnen auseinander.",

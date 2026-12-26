@@ -68,13 +68,18 @@ export default function ArticleView({ no }: { no?: string }) {
   }
   const catTitle = w.category === 'perspectives' ? d.perspectives.title : d.publicHistory.title;
   const catName = catTitle.replace(/\(.*\)/, '');
-  const meta = [w.source, w.date ? formatDate(w.date, lang) : ''].filter(Boolean).join(' · ');
+  const meta = [w.date ? formatDate(w.date, lang) : '', w.source].filter(Boolean).join(' · ');
   return (
     <div className="wrap">
       <JournalNav />
       <article className="ar">
-        <Link className="ar-back" href={`/journal/${w.category}/`}>← {catName}</Link>
-        <p className="ar-tag">{catName}{w.type ? ` · ${d.type[w.type]}` : ''}</p>
+        <nav className="ar-bc" aria-label="Breadcrumb">
+          <Link href="/journal/">{d.nav.journal}</Link>
+          <span className="sep" aria-hidden="true">&gt;</span>
+          <Link href="/journal/archive/">{d.journal.archive}</Link>
+          <span className="sep" aria-hidden="true">&gt;</span>
+          <Link href={`/journal/${w.category}/`}>{catName}{w.type ? ` · ${d.type[w.type]}` : ''}</Link>
+        </nav>
         <h1 className="ar-h">{w.title}</h1>
         <p className="ar-meta">{meta && <span>{meta}</span>}<span className="ar-lg">{LANG_NAME[useL]}</span></p>
         {useL !== lang && <p className="ar-note">{d.article.only.replace('{l}', d.article.ln[useL])}</p>}

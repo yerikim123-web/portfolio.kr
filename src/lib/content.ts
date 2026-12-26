@@ -80,7 +80,7 @@ export function getWritings(lang: Locale): Writing[] {
     }));
 }
 /* Journal 홈 미리보기 3개. 지정한 글을 먼저 쓰고, 해당 언어로 없는 글은 다음 최신 글로 채운다. */
-export const FEATURED_IDS = ['415', '395', '383'];
+export const FEATURED_IDS = ['439', '395', '383'];
 export function getFeatured(lang: Locale): Writing[] {
   const all = byDateDesc(getWritings(lang));
   const pick = FEATURED_IDS.map((id) => all.find((w) => w.id === id)).filter((w): w is Writing => !!w);
@@ -91,4 +91,16 @@ export function getFeatured(lang: Locale): Writing[] {
 export function byDateDesc(list: Writing[]): Writing[] {
   /* 날짜가 있는 항목(영상 등)은 ITDb 글보다 위에, 날짜 최신순으로 둔다. */
   return [...list].sort((a, b) => (a.date || b.date || a.sortKey || b.sortKey) ? (b.sortKey ?? b.date ?? '').localeCompare(a.sortKey ?? a.date ?? '') : Number(b.id) - Number(a.id));
+}
+
+/* 정렬 선택: 'new' 최신순, 'old' 오래된순(날짜 있는 글 먼저, 날짜 없는 글은 아래), 'abc' 제목 가나다·알파벳순 */
+export type SortMode = 'new' | 'old' | 'abc';
+export function sortWritings(list: Writing[], mode: SortMode, lang: string): Writing[] {
+  if (mode === 'abc') return [...list].sort((a, b) => a.title.localeCompare(b.title, lang));
+  if (mode === 'old') {
+    const key = (w: Writing) => w.sortKey ?? w.date ?? '';
+    const dated = list.filter((w) => key(w)).sort((a, b) => key(a).localeCompare(key(b)));
+    return [...dated, ...list.filter((w) => !key(w))];
+  }
+  return list;
 }
